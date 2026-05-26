@@ -62,6 +62,10 @@ static void mstatus_init(struct sbi_scratch *scratch)
 	if (sbi_hart_priv_version(scratch) >= SBI_HART_PRIV_VER_1_10)
 		csr_write(CSR_MCOUNTEREN, -1);
 
+	/* Enable Sscucnt counters visibility to S-mode if available */
+	if (sbi_hart_has_extension(scratch, SBI_HART_EXT_SSCUCNT))
+		csr_write(CSR_MCUCNTEN, CUCNTEN_ALL);
+
 	/* All programmable counters will start running at runtime after S-mode request */
 	if (sbi_hart_priv_version(scratch) >= SBI_HART_PRIV_VER_1_11)
 		csr_write(CSR_MCOUNTINHIBIT, 0xFFFFFFF8);
@@ -715,6 +719,7 @@ const struct sbi_hart_ext_data sbi_hart_ext[] = {
 	__SBI_HART_EXT_DATA(smctr, SBI_HART_EXT_SMCTR),
 	__SBI_HART_EXT_DATA(ssctr, SBI_HART_EXT_SSCTR),
 	__SBI_HART_EXT_DATA(ssstateen, SBI_HART_EXT_SSSTATEEN),
+	__SBI_HART_EXT_DATA(sscucnt, SBI_HART_EXT_SSCUCNT),
 };
 
 _Static_assert(SBI_HART_EXT_MAX == array_size(sbi_hart_ext),
@@ -959,6 +964,10 @@ __pmp_skip:
 	}
 
 	/* Counter overflow/filtering is not useful without mcounter/inhibit */
+	/* Detect if hart supports Sscucnt (CPU utilization counters) */
+	__check_ext_csr(SBI_HART_PRIV_VER_1_12,
+			CSR_MCORECYC, SBI_HART_EXT_SSCUCNT);
+
 	/* Detect if hart supports sscofpmf */
 	__check_ext_csr(SBI_HART_PRIV_VER_1_11,
 			CSR_SCOUNTOVF, SBI_HART_EXT_SSCOFPMF);

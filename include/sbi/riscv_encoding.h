@@ -265,6 +265,12 @@
 #define CSR_CYCLE			0xc00
 #define CSR_TIME			0xc01
 #define CSR_INSTRET			0xc02
+
+/* Sscucnt: S/U-mode shadow counters (addresses TBD, using placeholder) */
+#define CSR_CORECYC			0xc20
+#define CSR_ACTTIME			0xc21
+#define CSR_CORECYCH			0xca0
+#define CSR_ACTTIMEH			0xca1
 #define CSR_HPMCOUNTER3			0xc03
 #define CSR_HPMCOUNTER4			0xc04
 #define CSR_HPMCOUNTER5			0xc05
@@ -397,6 +403,7 @@
 #define CSR_HIDELEG			0x603
 #define CSR_HIE				0x604
 #define CSR_HCOUNTEREN			0x606
+#define CSR_HCUCNTEN			0x620
 #define CSR_HGEIE			0x607
 
 /* Hypervisor Configuration */
@@ -612,6 +619,16 @@
 #define CSR_MHPMCOUNTER29		0xb1d
 #define CSR_MHPMCOUNTER30		0xb1e
 #define CSR_MHPMCOUNTER31		0xb1f
+
+/* Sscucnt: CPU Utilization Counters (addresses TBD, using placeholder) */
+#define CSR_MCORECYC			0xb20
+#define CSR_MACTTIME			0xb21
+#define CSR_MCORECYCH			0xba0
+#define CSR_MACTTIMEH			0xba1
+#define CSR_MCUCNTEN			0x320
+#define CUCNTEN_CORECYC			(1U << 0)
+#define CUCNTEN_ACTTIME			(1U << 1)
+#define CUCNTEN_ALL			(CUCNTEN_CORECYC | CUCNTEN_ACTTIME)
 #define CSR_MCYCLEH			0xb80
 #define CSR_MINSTRETH			0xb82
 #define CSR_MHPMCOUNTER3H		0xb83
